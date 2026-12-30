@@ -197,6 +197,7 @@ window.PSMenu = {
     try { window.PSGame.stop(); } catch(e){}
     document.getElementById('scr-result').classList.remove('active');
     document.getElementById('scr-pause').classList.remove('active');
+    document.getElementById('scr-pause').classList.add('hidden');
     document.getElementById('hud').style.display = 'none';
     document.getElementById('game-root').style.display = 'none';
     document.getElementById('menuRoot').style.display = '';
@@ -272,6 +273,9 @@ window.PSMenu = {
   }).observe(el('scr-pause'), { attributes:true, attributeFilter:['class'] });
 
   function startGame(){
+    document.getElementById('scr-result').classList.remove('active');
+    document.getElementById('scr-pause').classList.remove('active');
+    document.getElementById('scr-pause').classList.add('hidden');
     document.getElementById('menuRoot').style.display = 'none';
     document.getElementById('loading').style.display = 'flex';
     el('loadInfo').textContent = 'загрузка движка...';
