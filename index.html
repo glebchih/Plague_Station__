@@ -279,9 +279,10 @@ window.PSMenu = {
   }
 
   var CDNS = [
-    'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js',
-    'https://unpkg.com/three@0.160.0/build/three.min.js',
-    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'
+    'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js',
+    'https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js',
+    'https://unpkg.com/three@0.159.0/build/three.min.js',
+    'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r159/build/three.min.js'
   ];
   function loadNext(i){
     if (i >= CDNS.length) {
@@ -289,12 +290,16 @@ window.PSMenu = {
       el('loadInfo').textContent = 'Проверьте интернет и обновите страницу (Ctrl+Shift+R).';
       return;
     }
+    el('loadInfo').textContent = 'источник ' + (i + 1) + ' из ' + CDNS.length + '...';
     var s = document.createElement('script');
     var done = false;
-    s.onload = function(){ done = true; loadLocal(); };
+    s.onload = function(){
+      done = true;
+      if (window.THREE) { loadLocal(); } else { loadNext(i + 1); }
+    };
     s.onerror = function(){ done = true; loadNext(i + 1); };
     document.head.appendChild(s);
-    setTimeout(function(){ if (!done) { try { s.remove(); } catch(e){} loadNext(i + 1); } }, 4000);
+    setTimeout(function(){ if (!done) { try { s.remove(); } catch(e){} loadNext(i + 1); } }, 6000);
   }
   function loadLocal(){
     el('loadInfo').textContent = 'инициализация мира...';
